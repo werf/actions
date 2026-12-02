@@ -2,7 +2,6 @@ import * as core from '@actions/core'
 import * as tmp from 'tmp'
 import * as fs from 'fs'
 import * as semver from 'semver'
-import {context} from '@actions/github'
 import {String} from 'typescript-string-operations'
 import {Manager} from './manager'
 import * as werf from './werf'
@@ -11,8 +10,6 @@ export async function PrepareEnvironAndRunWerfCommand(
   args: string[]
 ): Promise<void> {
   try {
-    ProcessGitHubContext()
-
     const kubeConfigBase64Data = core.getInput('kube-config-base64-data')
     if (kubeConfigBase64Data !== '') {
       SetupKubeConfig(kubeConfigBase64Data)
@@ -40,27 +37,6 @@ export async function SetupKubeConfig(
 
   process.env.KUBECONFIG = tmpFile.name
   core.exportVariable('KUBECONFIG', tmpFile.name)
-}
-
-export function ProcessGitHubContext(): void {
-  if (context.eventName === 'pull_request') {
-    if (context.payload.pull_request) {
-      // Do nothing if virtual merge variable is already set
-      if (process.env.WERF_VIRTUAL_MERGE) {
-        return
-      }
-
-      const baseSha = context.payload.pull_request.base.sha
-      const headSha = context.payload.pull_request.head.sha
-
-      process.env.WERF_VIRTUAL_MERGE = '1'
-      process.env.WERF_VIRTUAL_MERGE_FROM_COMMIT = headSha
-      process.env.WERF_VIRTUAL_MERGE_INTO_COMMIT = baseSha
-      core.exportVariable('WERF_VIRTUAL_MERGE', '1')
-      core.exportVariable('WERF_VIRTUAL_MERGE_FROM_COMMIT', headSha)
-      core.exportVariable('WERF_VIRTUAL_MERGE_INTO_COMMIT', baseSha)
-    }
-  }
 }
 
 export function ValidateWerfVersion(version: string): void {

@@ -1,2 +1,2 @@
-export const GROUP = '2'
-export const MAJOR = 2
+export const GROUP = '3'
+export const MAJOR = 3
