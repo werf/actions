@@ -1,3 +1,6 @@
+> [!WARNING]
+> This action is archived and no longer maintained. See the [repository README](../README.md) for the recommended way to install werf.
+
 <p align="center">
   <img src="https://github.com/werf/werf/raw/master/docs/images/werf-logo.svg?sanitize=true" style="max-height:100%;" height="175">
 </p>
