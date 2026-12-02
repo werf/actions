@@ -7,6 +7,11 @@ This action allows you to organize CI/CD with GitHub Actions and [werf](https://
 
 **Ready-to-use GitHub Actions Workflows** for different CI/CD workflows are available [here](https://werf.io/getting_started/?usage=ci&ci=githubActions&runnerType=hostRunner&os=linux&buildBackend=buildah&projectType=simplified&sharedCICD=no&repoType=application).
 
+> [!IMPORTANT]
+> The recommended way to install werf in GitHub Actions is [`werf/trdl/actions/setup-app`](https://github.com/werf/trdl/tree/main/actions) with the `werf` preset: it installs werf via [trdl](https://trdl.dev) and verifies its signature. Then run werf commands in regular steps after `. $(werf ci-env github --as-file)`, as shown below.
+>
+> The actions in this repository (`werf/actions/*@v3`) are kept for existing workflows.
+
 ## How to use
 
 ```yaml
@@ -21,8 +26,13 @@ converge:
         fetch-depth: 0
     
     - name: Install werf
-      uses: werf/actions/install@v3
-      
+      uses: werf/trdl/actions/setup-app@v0.14.2
+      with:
+        preset: werf
+        group: "3"
+        channel: stable
+        force: false
+
     - name: Run script
       run: |
         . $(werf ci-env github --as-file) 
